@@ -1,0 +1,285 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.header {
+  position: relative;
+  height: 46vh;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+.headerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 28, 44, 0.72) 0%,
+    rgba(11, 28, 44, 0.5) 100%
+  );
+  z-index: 1;
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+  color: var(--color-white);
+  padding: 0 2rem;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.headerContent h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.headerContent p {
+  font-size: 1.1rem;
+  font-style: italic;
+  font-family: var(--font-serif);
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 1rem;
+}
+
+/* ── Menu Note ──────────────────────────────────────── */
+.menuNote {
+  background: var(--color-accent-muted);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+  padding: 1rem 0;
+}
+
+.noteContainer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.noteContainer p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.noteContainer a {
+  color: var(--color-secondary);
+  font-weight: 700;
+  transition-property: color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.noteContainer a:hover {
+  color: var(--color-accent);
+}
+
+/* ── Layout ─────────────────────────────────────────── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+  width: 100%;
+}
+
+.menuWrapper {
+  background-color: var(--color-white);
+  padding: 4rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(197, 160, 89, 0.15);
+  margin-top: -3rem;
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-color-scheme: dark) {
+  .menuWrapper {
+    background-color: #0d1a26;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+    border-color: rgba(197, 160, 89, 0.08);
+  }
+}
+
+/* ── Category ───────────────────────────────────────── */
+.menuCategory {
+  margin-bottom: 4.5rem;
+}
+
+.menuCategory:last-child {
+  margin-bottom: 0;
+}
+
+.categoryHeader {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.categorySubtitle {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 0.5rem;
+  opacity: 0.75;
+}
+
+.categoryHeader h2 {
+  font-size: 1.9rem;
+  color: var(--color-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  .categoryHeader h2 {
+    color: var(--color-secondary);
+  }
+}
+
+/* ── Items ──────────────────────────────────────────── */
+.itemsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.menuItem {
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.12);
+  transition-property: background-color, padding;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+.menuItem:last-child {
+  border-bottom: none;
+}
+
+.menuItem:hover {
+  background: rgba(197, 160, 89, 0.04);
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.itemTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.itemTitleRow h3 {
+  font-size: 1.15rem;
+  color: var(--color-foreground);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 2px;
+  background: var(--color-accent-muted);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  color: var(--color-secondary);
+  font-size: 0.67rem;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.price {
+  font-family: var(--font-sans);
+  color: var(--color-secondary);
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.priceUnit {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  margin-left: 0.2rem;
+}
+
+.menuItem > p {
+  font-size: 0.93rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ── CTA ────────────────────────────────────────────── */
+.menuCta {
+  background-color: var(--color-primary);
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.ctaInner {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ctaInner h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--color-secondary);
+}
+
+.ctaInner p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 600px) {
+  .menuWrapper {
+    padding: 2.5rem 1.5rem;
+    margin-top: -1.5rem;
+  }
+
+  .itemHeader {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}

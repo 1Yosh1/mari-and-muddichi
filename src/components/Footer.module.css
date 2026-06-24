@@ -1,0 +1,132 @@
+.footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 5rem 2rem 1.5rem;
+  margin-top: auto;
+}
+
+.grid {
+  max-width: 1200px;
+  margin: 0 auto 4rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+}
+
+/* Brand column */
+.brand h3 {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.brand h3 span {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 300;
+}
+
+.brand p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 280px;
+}
+
+/* Info columns */
+.column h4 {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.column p {
+  font-size: 0.93rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.address {
+  font-style: normal;
+}
+
+.reservNote {
+  margin-top: 0.5rem;
+  font-style: italic;
+  color: rgba(197, 160, 89, 0.7) !important;
+  font-size: 0.88rem !important;
+}
+
+.column a {
+  color: rgba(255, 255, 255, 0.62);
+  transition-property: color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.column a:hover {
+  color: var(--color-secondary);
+}
+
+.reservLink {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-secondary) !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition-property: color, transform;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+.reservLink:hover {
+  color: var(--color-accent) !important;
+  transform: translateX(3px);
+}
+
+/* Bottom bar */
+.bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bottom p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.credit {
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
