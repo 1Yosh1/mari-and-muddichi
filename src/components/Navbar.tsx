@@ -24,6 +24,10 @@ export default function Navbar() {
             <span>Menù</span>
             <span className={styles.navEn}>Menu</span>
           </Link>
+          <Link href="/reservations" className={styles.navLink}>
+            <span>Prenota</span>
+            <span className={styles.navEn}>Book</span>
+          </Link>
           <DeliveryDropdown 
             trigger={
               <div className={`${styles.navLink} ${styles.navCta}`} style={{ cursor: 'pointer' }}>

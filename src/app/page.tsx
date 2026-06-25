@@ -79,6 +79,9 @@ export default function Home() {
                   </div>
                 }
               />
+              <Link href="/reservations" className="btn btn-outline">
+                Prenota un Tavolo
+              </Link>
             </div>
             <Link href="/menu" className="btn btn-outline">
               Esplora il Menu
@@ -244,6 +247,9 @@ export default function Home() {
                   </div>
                 }
               />
+              <Link href="/reservations" className="btn btn-outline" style={{ color: 'var(--color-primary)', borderColor: 'var(--color-primary)' }}>
+                Prenota un Tavolo
+              </Link>
             </div>
           </div>
         </div>
