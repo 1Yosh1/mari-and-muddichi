@@ -65,6 +65,22 @@
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     border-color: rgba(197, 160, 89, 0.1);
   }
+
+  .formGroup label {
+    color: var(--color-white);
+  }
+
+  .formGroup input,
+  .formGroup select,
+  .formGroup textarea {
+    color: var(--color-white);
+    border-color: rgba(255, 204, 0, 0.2);
+  }
+
+  .formGroup select option {
+    background-color: #0d1a26;
+    color: var(--color-white);
+  }
 }
 
 .form {
