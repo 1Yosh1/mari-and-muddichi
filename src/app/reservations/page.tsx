@@ -13,39 +13,23 @@ export default function ReservationsPage() {
     specialRequests: "",
   });
 
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [message, setMessage] = useState("");
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("submitting");
+    
+    const text = `Nuova Prenotazione 🍽️
+Nome: ${formData.name}
+Email: ${formData.email}
+Data: ${formData.date}
+Ora: ${formData.time}
+Ospiti: ${formData.guests}
+${formData.specialRequests ? `Richieste Speciali: ${formData.specialRequests}` : ''}`;
 
-    try {
-      const response = await fetch("/api/reservations", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        setStatus("success");
-        setMessage("Your reservation request has been received. We will confirm shortly.");
-        setFormData({ name: "", email: "", date: "", time: "", guests: "2", specialRequests: "" });
-      } else {
-        const errorData = await response.json();
-        setStatus("error");
-        setMessage(errorData.error || "An error occurred while submitting your reservation.");
-      }
-    } catch (err) {
-      setStatus("error");
-      setMessage("An unexpected error occurred. Please try again.");
-    }
+    const encodedText = encodeURIComponent(text);
+    window.open(`https://wa.me/393455298953?text=${encodedText}`, '_blank');
   };
 
   return (
@@ -60,15 +44,6 @@ export default function ReservationsPage() {
 
       <div className={styles.container}>
         <div className={styles.formWrapper}>
-          {status === "success" ? (
-            <div className={styles.successMessage}>
-              <h2>Thank You!</h2>
-              <p>{message}</p>
-              <button onClick={() => setStatus("idle")} className="btn btn-outline" style={{ marginTop: '2rem' }}>
-                Make Another Reservation
-              </button>
-            </div>
-          ) : (
             <form onSubmit={handleSubmit} className={styles.form}>
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
@@ -112,15 +87,12 @@ export default function ReservationsPage() {
                 ></textarea>
               </div>
 
-              {status === "error" && <p className={styles.errorMessage}>{message}</p>}
-
               <div className={styles.submitRow}>
-                <button type="submit" className="btn btn-primary" disabled={status === "submitting"}>
-                  {status === "submitting" ? "Submitting..." : "Book Table"}
+                <button type="submit" className="btn btn-primary">
+                  Prenota su WhatsApp
                 </button>
               </div>
             </form>
-          )}
         </div>
       </div>
     </div>

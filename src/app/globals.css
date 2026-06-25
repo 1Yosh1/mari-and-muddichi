@@ -1,17 +1,18 @@
 :root {
-  /* Maritime / Gourmet Theme Variables */
-  --color-primary: #0b1c2c;
-  --color-secondary: #c5a059;
-  --color-accent: #e2c275;
-  --color-accent-muted: rgba(197, 160, 89, 0.15);
-  --color-background: #fdfdfc;
-  --color-foreground: #1c1c1c;
-  --color-text-muted: #666666;
+  /* Matched to physical menu aesthetic */
+  --color-primary: #15243b;        /* Dark navy — borders, text, illustrations */
+  --color-secondary: #ffcc00;     /* Yellow — Script titles, accents, burger M&M */
+  --color-accent: #8eb1dd;        /* Light blue — background for the right card */
+  --color-accent-muted: rgba(142, 177, 221, 0.2);
+  --color-background: #ffffff;    /* Pure white background for the left side */
+  --color-foreground: #15243b;    /* Dark navy text */
+  --color-text-muted: #2c4260;    /* Lighter navy for descriptions */
   --color-white: #ffffff;
-  --color-surface: #f5f4f2;
+  --color-surface: #8eb1dd;       /* Light blue card surface */
 
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-lato), system-ui, sans-serif;
+  --font-script: var(--font-dancing), 'Dancing Script', cursive;
 
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
@@ -31,16 +32,7 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
   --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
-  --shadow-gold: 0 4px 20px rgba(197, 160, 89, 0.25);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #060e17;
-    --color-foreground: #f0efeb;
-    --color-text-muted: #999999;
-    --color-surface: #0d1e30;
-  }
+  --shadow-gold: 0 4px 20px rgba(201, 168, 76, 0.3);
 }
 
 /* ── Reset ─────────────────────────────────────────────── */

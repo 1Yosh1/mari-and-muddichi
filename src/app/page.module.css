@@ -53,7 +53,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  background-image: url('https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+  background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=2000&auto=format&fit=crop');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -180,7 +180,7 @@
 .featureImageContainer {
   position: relative;
   height: 520px;
-  background-image: url('https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+  background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000&auto=format&fit=crop');
   background-size: cover;
   background-position: center;
   border-radius: var(--radius-md);
@@ -297,9 +297,37 @@
   font-variant-numeric: tabular-nums;
 }
 
+.highlightSection {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-secondary);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  opacity: 0.8;
+}
+
+.highlightNameEn {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.highlightDescEn {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  font-style: italic;
+  opacity: 0.75;
+}
+
 .highlightsAction {
   text-align: center;
 }
+
 
 /* ── Reviews ─────────────────────────────────────────── */
 .reviews {
@@ -455,7 +483,7 @@
 .experience {
   position: relative;
   padding: 9rem 0;
-  background-image: url('https://images.unsplash.com/photo-1519690889869-e705e59f72e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+  background-image: url('https://images.unsplash.com/photo-1627042633145-b780d842ba45?q=80&w=2000&auto=format&fit=crop');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

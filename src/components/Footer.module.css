@@ -130,3 +130,33 @@
     text-align: center;
   }
 }
+
+/* ── Logo wrapper ─────────────────────────────── */
+.logoWrapper {
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+}
+
+.brandIt {
+  font-size: 0.93rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 280px;
+}
+
+.brandEn {
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.35);
+  max-width: 280px;
+  font-style: italic;
+  margin-top: 0.3rem;
+}
+
+.column h4 span {
+  color: rgba(255, 255, 255, 0.28);
+  font-weight: 300;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
