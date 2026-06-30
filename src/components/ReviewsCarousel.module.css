@@ -1,0 +1,214 @@
+/* ── ReviewsCarousel ─────────────────────────────────── */
+
+.carouselWrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Scrollable track ─────────────────────────────────── */
+.track {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 calc(50% - 300px);
+  -webkit-overflow-scrolling: touch;
+  /* Hide scrollbar visually but keep it functional */
+  scrollbar-width: none;
+  padding: 1rem 0.5rem 1.5rem;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Individual card ──────────────────────────────────── */
+.card {
+  flex: 0 0 clamp(280px, 80vw, 360px);
+  scroll-snap-align: center;
+  padding: 2.2rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition-property: transform, box-shadow;
+  transition-duration: 250ms;
+  transition-timing-function: ease-out;
+  /* Ensure it's painted on top of neighbouring cards */
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stars {
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-style: italic;
+}
+
+.text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  font-style: italic;
+  flex: 1;
+}
+
+.author {
+  font-size: 0.88rem;
+  color: var(--color-secondary);
+  font-style: normal;
+}
+
+/* ── Navigation arrows ────────────────────────────────── */
+.arrow {
+  display: none; /* shown on wider viewports */
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(21, 36, 59, 0.85);
+  border: 1.5px solid var(--color-secondary);
+  color: var(--color-secondary);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition-property: background, transform, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow:hover:not(:disabled) {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.arrowPrev {
+  left: -1.5rem;
+}
+
+.arrowNext {
+  right: -1.5rem;
+}
+
+@media (max-width: 640px) {
+  .arrow {
+    display: none !important;
+  }
+}
+
+/* ── Dot indicators ───────────────────────────────────── */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition-property: background, transform, width;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+.dotActive {
+  background: var(--color-secondary);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* ── CTA row ──────────────────────────────────────────── */
+.ctaRow {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* Google: white on dark with gold star accent */
+  background: #ffffff;
+  color: var(--color-primary);
+  border: 2px solid var(--color-secondary);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition-property: transform, box-shadow, background, color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  text-decoration: none;
+}
+
+.ctaBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+/* TripAdvisor variant — green-accented */
+.ctaBtnTripadvisor {
+  background: #00af87;
+  color: #ffffff;
+  border-color: #00af87;
+}
+
+.ctaBtnTripadvisor:hover {
+  background: #009e7a;
+  border-color: #009e7a;
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 175, 135, 0.4);
+}
+
+.ctaStars {
+  font-size: 1rem;
+  letter-spacing: -0.05em; /* tighten emoji stars */
+  line-height: 1;
+}
+
+.ctaLabel {
+  white-space: nowrap;
+}

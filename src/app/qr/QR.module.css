@@ -1,0 +1,137 @@
+/* ════════════════════════════════════════════════════════
+   QR Code Page — stylesheet
+   ════════════════════════════════════════════════════════ */
+
+/* ── Page layout ────────────────────────────────────────── */
+.page {
+  min-height: 100vh;
+  background: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  gap: 1.5rem;
+}
+
+/* ── Print button ────────────────────────────────────────── */
+.printBtn {
+  font-size: 0.82rem;
+  padding: 0.7rem 2rem;
+  cursor: pointer;
+}
+
+/* ── Card (the printable area) ──────────────────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  background: #ffffff;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 3rem 2.5rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+/* ── Logo area ───────────────────────────────────────────── */
+.logoArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.logoScript {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  color: var(--color-primary);
+  line-height: 1.1;
+}
+
+.logoTagline {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-text-muted);
+}
+
+.goldDivider {
+  width: 48px;
+  height: 1.5px;
+  background: var(--color-secondary);
+  margin: 0.8rem auto 0;
+}
+
+/* ── QR image ────────────────────────────────────────────── */
+.qrWrapper {
+  padding: 0.75rem;
+  border: 2px solid rgba(21, 36, 59, 0.12);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.qrImage {
+  display: block;
+  width: 240px;
+  height: 240px;
+  outline: none;
+}
+
+/* ── Caption ─────────────────────────────────────────────── */
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.captionIt {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.captionEn {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+}
+
+.captionUrl {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  opacity: 0.6;
+  margin-top: 0.4rem;
+  word-break: break-all;
+}
+
+/* ── Print styles ────────────────────────────────────────── */
+@media print {
+  /* Hide everything except the card */
+  .page {
+    padding: 0;
+    background: #fff;
+    justify-content: flex-start;
+    min-height: unset;
+  }
+
+  .printBtn {
+    display: none !important;
+  }
+
+  .card {
+    border: 1.5px solid #15243b;
+    box-shadow: none;
+    margin: 2rem auto;
+    page-break-inside: avoid;
+  }
+}

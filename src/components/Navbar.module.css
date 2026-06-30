@@ -129,6 +129,48 @@
   display: none;
 }
 
+/* ── Language toggle button ───────────────────────────────────────────────── */
+.langBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: 1.5px solid var(--color-secondary, #c9a84c);
+  border-radius: 9999px;
+  padding: 0.3rem 0.7rem;
+  color: var(--color-secondary, #c9a84c);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  line-height: 1;
+  transition-property: background-color, color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+.langBtn:hover {
+  background-color: rgba(201, 168, 76, 0.15);
+  border-color: var(--color-secondary, #c9a84c);
+  color: var(--color-white, #fff);
+}
+
+.langBtn:focus-visible {
+  outline: 2px solid var(--color-secondary, #c9a84c);
+  outline-offset: 2px;
+}
+
+.langGlobe {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.langCode {
+  /* visible on desktop */
+}
+
 @media (max-width: 600px) {
   .logoText {
     display: none;
@@ -140,5 +182,14 @@
 
   .navEn {
     display: none;
+  }
+
+  /* On mobile: hide language code text, show only globe */
+  .langCode {
+    display: none;
+  }
+
+  .langBtn {
+    padding: 0.3rem 0.4rem;
   }
 }

@@ -33,7 +33,7 @@ export default function Footer() {
 
         <div className={styles.column}>
           <h4>Orari <span>/ Hours</span></h4>
-          <p>Mar – Dom: 19:00 – 23:00</p>
+          <p>Mar – Dom: 19:30 – 22:30</p>
           <p>Lunedì: Chiuso / <em>Closed</em></p>
           <p className={styles.reservNote}>Disponibile anche a domicilio / <em>Available for delivery</em></p>
         </div>

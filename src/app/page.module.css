@@ -546,3 +546,11 @@
     background-attachment: scroll;
   }
 }
+
+/* ── Prenota / Ordina Section ─────────────────────────── */
+.prenotaSection {
+  padding: 8rem 0;
+  background: var(--color-background);
+  text-align: center;
+}
+

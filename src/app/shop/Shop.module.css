@@ -1,0 +1,290 @@
+/* ════════════════════════════════════════════════════════
+   Shop Page — stylesheet
+   ════════════════════════════════════════════════════════ */
+
+/* ── Base ─────────────────────────────────────────────── */
+.page {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 46vh;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(21, 36, 59, 0.85) 0%,
+    rgba(21, 36, 59, 0.65) 100%
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  color: var(--color-white);
+  padding: 0 2rem;
+  max-width: 700px;
+}
+
+.heroEyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.heroTitle {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  color: var(--color-white);
+  margin-bottom: 0.3rem;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.heroSub {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.04em;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTIONS CONTAINER
+   ══════════════════════════════════════════════════════ */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Generic section ──────────────────────────────────── */
+.section {
+  padding: 4rem 2rem;
+}
+
+.section:nth-child(even) {
+  background: var(--color-surface);
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--color-primary);
+  margin-bottom: 0.3rem;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-text-muted);
+}
+
+.sectionDivider {
+  width: 48px;
+  height: 1.5px;
+  background: var(--color-secondary);
+  margin: 1rem auto 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   DELIVERY SECTION
+   ══════════════════════════════════════════════════════ */
+.deliveryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.deliveryCard {
+  background: var(--color-white);
+  border: 2px solid rgba(21, 36, 59, 0.1);
+  border-radius: var(--radius-md);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.deliveryCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.deliveryLogo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.deliveryLogoText {
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.deliveryName {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+.deliveryDesc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.deliveryBtn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.placeholderNote {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  opacity: 0.55;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════════════════════════
+   EBAY SECTION
+   ══════════════════════════════════════════════════════ */
+.ebayWrapper {
+  display: flex;
+  justify-content: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.ebayCard {
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(201, 168, 76, 0.2);
+  text-align: center;
+  transition: transform var(--transition-smooth);
+}
+
+.ebayCard:hover {
+  transform: translateY(-3px);
+}
+
+/* eBay wordmark in authentic brand colours */
+.ebayBrand {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.ebayE { color: #E53238; }
+.ebayB { color: #0064d2; }
+.ebayA { color: #f5af02; }
+.ebayY { color: #86b817; }
+
+.ebayContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ebayTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  color: var(--color-secondary);
+  margin-bottom: 0.2rem;
+}
+
+.ebayDesc {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.8;
+}
+
+.ebayBtn {
+  background: #E53238;
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(229, 50, 56, 0.4);
+  padding: 0.9rem 2.5rem;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  transition: background var(--transition-fast), transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.ebayBtn:hover {
+  background: #c0272d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(229, 50, 56, 0.5);
+}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .deliveryGrid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .section {
+    padding: 3rem 1.25rem;
+  }
+
+  .ebayCard {
+    padding: 2.5rem 1.5rem;
+  }
+}

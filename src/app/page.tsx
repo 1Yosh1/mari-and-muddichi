@@ -1,6 +1,8 @@
 import styles from "./page.module.css";
 import Link from "next/link";
 import DeliveryDropdown from "@/components/DeliveryDropdown";
+import ReviewsCarousel from "@/components/ReviewsCarousel";
+import PrenotaCards from "@/components/PrenotaCards";
 
 const reviews = [
   {
@@ -171,20 +173,7 @@ export default function Home() {
               Valutazione media <strong className="num">4.6</strong> / 5 · Google &amp; TripAdvisor
             </p>
           </div>
-          <div className={styles.reviewsGrid}>
-            {reviews.map((r, i) => (
-              <article key={i} className={`${styles.reviewCard} glass`}>
-                <div className={styles.reviewTop}>
-                  <span className="stars">{"★".repeat(r.stars)}</span>
-                  <time className={styles.reviewDate}>{r.date}</time>
-                </div>
-                <blockquote className={styles.reviewText}>&quot;{r.text}&quot;</blockquote>
-                <footer className={styles.reviewAuthor}>
-                  — {r.name}, <em>{r.location}</em>
-                </footer>
-              </article>
-            ))}
-          </div>
+          <ReviewsCarousel reviews={reviews} />
         </div>
       </section>
 
@@ -203,7 +192,7 @@ export default function Home() {
               </address>
               <div className={styles.hours}>
                 <h4>Orari</h4>
-                <p>Martedì – Domenica: 19:00 – 23:00</p>
+                <p>Martedì – Domenica: 19:30 – 22:30</p>
                 <p>Lunedì: Chiuso</p>
                 <p style={{ marginTop: "0.5rem", fontSize: "0.9rem", color: "var(--color-secondary)" }}>
                   Disponibile per il delivery
@@ -229,30 +218,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Experience CTA ────────────────────────────────── */}
-      <section className={styles.experience}>
-        <div className={styles.experienceOverlay} />
-        <div className={styles.container}>
-          <div className={styles.experienceContent}>
-            <h2>Pronti ad Assaggiare?</h2>
-            <div className="gold-divider" />
-            <p>
-              Vieni a trovarci a Messina o ordina comodamente a casa per un panino gourmet che ti cambierà la giornata.
-            </p>
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <DeliveryDropdown 
-                trigger={
-                  <div className="btn btn-primary" style={{ cursor: 'pointer' }}>
-                    Ordina a Domicilio
-                  </div>
-                }
-              />
-              <Link href="/reservations" className="btn btn-outline" style={{ color: 'var(--color-primary)', borderColor: 'var(--color-primary)' }}>
-                Prenota un Tavolo
-              </Link>
-            </div>
-          </div>
+      {/* ── Prenota / Ordina ──────────────────────────────── */}
+      <section className={styles.prenotaSection}>
+        <div className={styles.sectionHeader}>
+          <p className={styles.eyebrow}>Scegli Come Gustarti Mari &amp; Muddichi</p>
+          <h2>Prenota o Ordina</h2>
+          <div className="gold-divider" />
         </div>
+        <PrenotaCards />
       </section>
 
     </div>
