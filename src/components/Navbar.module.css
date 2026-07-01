@@ -172,12 +172,21 @@
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 0.75rem;
+  }
+
   .logoText {
     display: none;
   }
 
   .nav {
-    gap: 1rem;
+    gap: 0.65rem;
+  }
+
+  .navLink > span:first-child {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
   }
 
   .navEn {
@@ -190,6 +199,6 @@
   }
 
   .langBtn {
-    padding: 0.3rem 0.4rem;
+    padding: 0.3rem 0.45rem;
   }
 }

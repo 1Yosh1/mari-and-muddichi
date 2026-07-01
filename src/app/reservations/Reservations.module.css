@@ -160,12 +160,18 @@
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 0.75rem;
+    margin-top: -2rem;
+    margin-bottom: 2rem;
+  }
+
   .formRow {
     flex-direction: column;
     gap: 1.5rem;
   }
   
   .formWrapper {
-    padding: 2rem 1.5rem;
+    padding: 2rem 1.25rem;
   }
 }
